@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Landing page en español de Milanés Soluciones SURL para vender e instalar sistemas de respaldo eléctrico "todo en uno" (inversor + batería en un solo equipo, tipo MUST, de 6 kW y 15 kW) en La Habana, para clientes que no pueden o no quieren instalar paneles solares. Va dirigida a hogares en Cuba, a familias en el exterior que lo compran para sus familiares y a negocios/mipymes, que valoran que el equipo se vea bien, que cueste poco y que sea un tipo de sistema popular y conocido.
+Landing page en español de Milanés Soluciones SURL para vender e instalar sistemas de respaldo eléctrico "todo en uno" (inversor + batería en un solo equipo, tipo MUST HBP33-6048 TLV: 6 kW de potencia y unos 15 kWh de batería) en La Habana (Playa, Plaza de la Revolución, Centro Habana, Cerro y Habana Vieja), para clientes que no pueden o no quieren instalar paneles solares. Va dirigida a hogares en Cuba, a familias en el exterior que lo compran para sus familiares y a negocios/mipymes, que valoran que el equipo se vea bien, que cueste poco y que sea un tipo de sistema popular y conocido.
 
 ## Core Value
 
@@ -25,16 +25,18 @@ Que un visitante entienda en segundos qué equipo le resuelve los apagones segú
 
 - [ ] La acción principal en toda la página es un botón de WhatsApp con mensaje prellenado.
 - [ ] Los equipos se presentan **por necesidad** (p. ej. casa pequeña, casa con split/más carga, negocio), no por marca ni por ficha técnica; la recomendación concreta de equipo y marca se da por WhatsApp.
-- [ ] Las capacidades de 6 kW y 15 kW se explican con rangos generales de lo que respaldan, cada cifra con fuente verificable (fichas publicadas de fabricantes); ninguna cifra inventada.
+- [ ] El equipo tipo (6 kW de potencia, unos 15 kWh de batería) se explica por lo que respalda, cada cifra con fuente verificable (fichas publicadas de fabricantes); ninguna cifra inventada.
 - [ ] Sección "Trabajamos con": MUST, InfiniSolar, SRNE, Solis, Felicity Solar, Victron Energy.
 - [ ] Diferenciales visibles: instalación profesional (montaje limpio y estético), garantía y soporte en Cuba, entrega rápida, pago flexible (incluido pago desde el exterior).
 - [ ] Mensaje claro para quien compra desde el exterior para su familia en Cuba.
-- [ ] Cobertura explícita: solo La Habana.
+- [ ] Cobertura explícita: Playa, Plaza de la Revolución, Centro Habana, Cerro y Habana Vieja.
 - [ ] Prueba social con material real: fotos de instalaciones, fotos de producto y testimonios de clientes.
 - [ ] No se muestran precios.
 - [ ] Identidad de marca de Milanés Soluciones (la misma que las propuestas comerciales).
 - [ ] Rápida y ligera en móvil, pensada para conexiones lentas en Cuba.
-- [ ] Desplegada en Vercel.
+- [ ] Desplegada en el dominio de pruebas de Vercel (dominio propio en v2).
+- [ ] Calculadora de autonomía que envía la selección por WhatsApp.
+- [ ] Contenido de prueba (fotos, testimonios, garantía, pagos, plazos) marcado y etiquetado como "Contenido de ejemplo" hasta tener el real.
 
 ### Out of Scope
 
@@ -43,7 +45,7 @@ Que un visitante entienda en segundos qué equipo le resuelve los apagones segú
 - Versión en inglés — solo español.
 - Sistemas con paneles solares — el público objetivo es quien no puede instalar paneles.
 - Fichas técnicas por marca/modelo — se presenta por necesidad; detalles por WhatsApp.
-- Instalación fuera de La Habana — la cobertura actual es solo la capital.
+- Instalación fuera de los 5 municipios — cobertura actual.
 
 ## Context
 
@@ -52,7 +54,11 @@ Que un visitante entienda en segundos qué equipo le resuelve los apagones segú
 - Contexto de mercado: apagones frecuentes en Cuba; los equipos todo en uno sin paneles son populares por precio, estética y facilidad de instalación. Muchas compras las paga un familiar desde el exterior.
 - Marcas con las que trabajan: MUST, InfiniSolar, SRNE, Solis, Felicity Solar, Victron Energy.
 - Material disponible (lo aporta el usuario): fotos de instalaciones, fotos del producto, testimonios.
-- Pendiente de recibir del usuario: número de WhatsApp, las fotos y los testimonios en sí, y el texto exacto de garantía y de las formas de pago.
+- WhatsApp de ventas: +53 5505 4254 (`wa.me/5355054254`).
+- "6 kW / 15 kW" significa un solo tipo de equipo: 6 kW de potencia y unos 15 kWh de batería (referencia: MUST HBP33-6048 TLV). Specs aún sin leer de la ficha oficial (los sitios de fabricantes están bloqueados en esta sesión).
+- Entre las seis marcas, solo MUST (HBP) y SRNE tienen equipos todo en uno con batería integrada según la investigación; el resto son inversores con batería aparte.
+- Contenido de prueba por ahora: fotos, testimonios, garantía, formas de pago y plazos generados para pruebas, marcados como tales; el real llega en v2.
+- Medición: solo la referencia `Ref:` dentro del mensaje de WhatsApp.
 
 ## Constraints
 
@@ -72,7 +78,10 @@ Que un visitante entienda en segundos qué equipo le resuelve los apagones segú
 | Specs en rangos generales con fuente | Sin atarse a un modelo; sin cifras inventadas | — Pending |
 | Misma identidad que Milanés Soluciones | Reutilizar marca existente | — Pending |
 | Solo español, solo La Habana | Alcance actual del negocio | — Pending |
-| Despliegue en Vercel | Elección del usuario | — Pending |
+| Despliegue en Vercel (dominio de pruebas) | Elección del usuario | — Pending |
+| Contenido de prueba etiquetado y con noindex | El dominio de Vercel es público; evitar engañar con testimonios o garantías inventados | — Pending |
+| Medir solo con la Ref del mensaje | Sin scripts de terceros, gratis | — Pending |
+| Calculadora en v1 | Elección del usuario (la investigación sugería v1.1) | — Pending |
 
 ## Evolution
 

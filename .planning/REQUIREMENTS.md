@@ -1,0 +1,115 @@
+# Requirements: Landing de respaldo eléctrico — Milanés Soluciones
+
+**Defined:** 2026-12-14
+**Core Value:** Que un visitante entienda en segundos qué equipo le resuelve los apagones según su necesidad y escriba por WhatsApp a Milanés Soluciones.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Conversión por WhatsApp
+
+- [ ] **CONV-01**: Visitante en móvil ve un botón de WhatsApp sin hacer scroll, que abre un chat con +53 5505 4254 (`wa.me/5355054254`)
+- [ ] **CONV-02**: Cada botón de WhatsApp abre un mensaje ya escrito que indica la sección o necesidad y lleva una referencia `Ref: web-…` para que el dueño sepa de dónde vino el cliente
+- [ ] **CONV-03**: Visitante en móvil ve un botón de WhatsApp fijo después de pasar la portada
+- [ ] **CONV-04**: Visitante ve el número como texto (+53 5505 4254) junto al aviso "este es nuestro único número oficial de WhatsApp"
+- [ ] **CONV-05**: Todos los botones de WhatsApp funcionan aunque JavaScript falle o esté desactivado
+
+### Equipos por necesidad
+
+- [ ] **NEED-01**: Visitante puede elegir entre tres necesidades —casa pequeña, casa con split o más carga, negocio— y cada una abre WhatsApp con su propio mensaje
+- [ ] **NEED-02**: Visitante entiende qué es un equipo todo en uno: inversor y batería en un solo equipo, sin paneles, que se recarga de la corriente cuando hay luz
+- [ ] **NEED-03**: Visitante ve que el equipo tipo tiene 6 kW de potencia y unos 15 kWh de batería, con fuente verificada para cada cifra publicada
+- [ ] **NEED-04**: Visitante ve qué equipos de la casa respalda y cuáles no, con la fórmula de autonomía (kWh aprovechables ÷ consumo) y ejemplos, sin prometer horas como titular
+- [ ] **NEED-05**: Visitante puede marcar los equipos de su casa en una calculadora, ver una autonomía estimada y enviar esa selección por WhatsApp
+- [ ] **NEED-06**: Visitante ve en texto las marcas con las que trabajan: MUST, InfiniSolar, SRNE, Solis, Felicity Solar y Victron Energy
+
+### Cobertura
+
+- [ ] **COVR-01**: Visitante ve que instalan solo en Playa, Plaza de la Revolución, Centro Habana, Cerro y Habana Vieja, cerca del botón principal, en las preguntas frecuentes y en el pie
+
+### Compradores desde el exterior
+
+- [ ] **EXT-01**: Visitante que compra para su familia en Cuba encuentra una sección propia, con su propio mensaje de WhatsApp
+- [ ] **EXT-02**: Esa sección explica qué datos se necesitan, cómo se paga desde el exterior y cómo se confirma la instalación
+- [ ] **EXT-03**: Visitante ve que hay equipos en La Habana y en cuántos días se instala
+
+### Confianza
+
+- [ ] **TRUST-01**: Visitante ve los datos de la empresa en el pie: razón social, dirección y director, solo lo que apruebe el dueño
+- [ ] **TRUST-02**: Visitante del exterior ve que recibe fotos o vídeo de la instalación terminada
+- [ ] **TRUST-03**: Visitante ve una galería con fotos de instalaciones y del producto
+- [ ] **TRUST-04**: Visitante ve testimonios con nombre de pila y municipio
+- [ ] **TRUST-05**: Visitante ve los diferenciales: instalación profesional, garantía y soporte en Cuba, entrega rápida y pago flexible
+- [ ] **TRUST-06**: Visitante ve el texto de garantía y las formas de pago
+- [ ] **TRUST-07**: Visitante encuentra respuestas a 6–8 preguntas frecuentes
+
+### Contenido de prueba
+
+- [ ] **TEST-01**: Las fotos, testimonios, garantía, formas de pago y plazos de prueba están marcados como `prueba` en los archivos de contenido
+- [ ] **TEST-02**: Mientras haya contenido de prueba, cada bloque afectado muestra una etiqueta visible "Contenido de ejemplo" y la página lleva `noindex`
+- [ ] **TEST-03**: Un chequeo de lanzamiento falla si queda contenido de prueba, alguna cifra sin fuente o un número de WhatsApp inválido
+
+### Rendimiento y calidad
+
+- [ ] **PERF-01**: La primera carga en móvil pesa como máximo 300 KB
+- [ ] **PERF-02**: La página no carga nada de dominios de terceros (fuentes, scripts, mapas, vídeos)
+- [ ] **PERF-03**: Los textos cumplen contraste WCAG AA sobre la paleta de la marca
+
+### Compartir y buscadores
+
+- [ ] **SHARE-01**: Al compartir el enlace por WhatsApp o Facebook se ve una vista previa con imagen, título y descripción en español
+- [ ] **SHARE-02**: La página tiene metadatos en español (`es-CU`) y datos estructurados de negocio local sin precios ni reseñas
+
+### Publicación
+
+- [ ] **DEPL-01**: La página está publicada en el dominio de pruebas de Vercel
+- [ ] **DEPL-02**: Se comprueba que la página carga desde una conexión cubana (datos móviles de ETECSA)
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Lanzamiento real
+
+- **REAL-01**: Sustituir fotos, testimonios, garantía, formas de pago y plazos de prueba por contenido real con permiso de los clientes
+- **REAL-02**: Dominio propio
+- **REAL-03**: Plan de Vercel que permita uso comercial (Pro) o un hosting alternativo
+
+### Medición
+
+- **MEAS-01**: Contar clics de WhatsApp por sección con una herramienta de analítica
+
+### Comparativa
+
+- **COMP-01**: Comparativa entre equipos de distinta capacidad, solo con cifras verificadas
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Precios en la web, incluido "desde $X" | El dueño los da solo tras el contacto |
+| Compra o pago en línea | La conversión es por WhatsApp |
+| Formulario de contacto, chat integrado, píxeles de seguimiento | Lentos, scripts de terceros, distraen del WhatsApp |
+| Versión en inglés | Solo español |
+| Sistemas con paneles solares | El público es quien no puede instalar paneles |
+| Fichas técnicas por marca o modelo | Se presenta por necesidad; los detalles van por WhatsApp |
+| Instalación fuera de los 5 municipios | Cobertura actual |
+| Contadores de urgencia o escasez falsos | Dañan la confianza |
+| Logos de marcas | Sin confirmar que sean distribuidores autorizados; se listan en texto |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+
+**Coverage:**
+- v1 requirements: 32 total
+- Mapped to phases: 0
+- Unmapped: 32 ⚠️
+
+---
+*Requirements defined: 2026-12-14*
+*Last updated: 2026-12-14 after initial definition*
