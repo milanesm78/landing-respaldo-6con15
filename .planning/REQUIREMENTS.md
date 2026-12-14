@@ -104,12 +104,44 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| CONV-01 | Phase 1 | Pending |
+| CONV-02 | Phase 1 | Pending |
+| CONV-03 | Phase 1 | Pending |
+| CONV-04 | Phase 1 | Pending |
+| CONV-05 | Phase 1 | Pending |
+| NEED-01 | Phase 2 | Pending |
+| NEED-02 | Phase 2 | Pending |
+| NEED-03 | Phase 3 | Pending |
+| NEED-04 | Phase 3 | Pending |
+| NEED-05 | Phase 3 | Pending |
+| NEED-06 | Phase 2 | Pending |
+| COVR-01 | Phase 5 | Pending |
+| EXT-01 | Phase 4 | Pending |
+| EXT-02 | Phase 4 | Pending |
+| EXT-03 | Phase 4 | Pending |
+| TRUST-01 | Phase 5 | Pending |
+| TRUST-02 | Phase 4 | Pending |
+| TRUST-03 | Phase 5 | Pending |
+| TRUST-04 | Phase 5 | Pending |
+| TRUST-05 | Phase 5 | Pending |
+| TRUST-06 | Phase 4 | Pending |
+| TRUST-07 | Phase 5 | Pending |
+| TEST-01 | Phase 4 | Pending |
+| TEST-02 | Phase 4 | Pending |
+| TEST-03 | Phase 6 | Pending |
+| PERF-01 | Phase 1 | Pending |
+| PERF-02 | Phase 1 | Pending |
+| PERF-03 | Phase 1 | Pending |
+| SHARE-01 | Phase 6 | Pending |
+| SHARE-02 | Phase 6 | Pending |
+| DEPL-01 | Phase 1 | Pending |
+| DEPL-02 | Phase 6 | Pending |
 
 **Coverage:**
 - v1 requirements: 32 total
-- Mapped to phases: 0
-- Unmapped: 32 ⚠️
+- Mapped to phases: 32
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-12-14*
-*Last updated: 2026-12-14 after initial definition*
+*Last updated: 2026-12-14 after roadmap creation (traceability mapped)*
