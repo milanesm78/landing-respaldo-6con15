@@ -84,3 +84,52 @@ test('DEPL-01: served headers carry noindex and the CSP; no console or CSP error
   assert.equal(h['x-content-type-options'], 'nosniff');
   assert.deepEqual(msgs, []); await ctx.close();
 });
+
+test('CONV-01: hero CTA fully inside the first viewport at 360x640 and 390x844', async () => {
+  // Owner decision 2026-12-15: the fold requirement covers phones 360 px wide and more; 320 px is excluded.
+  for (const [w, h] of [[360, 640], [390, 844]]) {
+    const { ctx, page } = await mobile(w, h); await page.goto(origin + '/');
+    const b = await page.locator('.hero a[data-ref="web-portada"]').boundingBox();
+    assert.ok(b.y >= 0 && b.y + b.height <= h, `${w}x${h}: ${JSON.stringify(b)}`);
+    await ctx.close();
+  }
+});
+
+test('Layout: no horizontal overflow at 320, 360, 375, 414, 768 and 1280', async () => {
+  for (const w of [320, 360, 375, 414, 768, 1280]) {
+    const { ctx, page } = await mobile(w, 800); await page.goto(origin + '/');
+    const o = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert.ok(o <= 0, `${w}px overflow ${o}`);
+    await ctx.close();
+  }
+});
+
+test('D-25: hero h1 is at most 50 characters', async () => {
+  const { ctx, page } = await mobile(); await page.goto(origin + '/');
+  const t = (await page.locator('.hero h1').innerText()).replace(/\s+/g, ' ').trim();
+  assert.ok(t.length <= 50, `${t.length} chars: ${t}`);
+  await ctx.close();
+});
+
+test('UI long-text: CTA label stays inside the button at 320 px with body zoom 200%', async () => {
+  const { ctx, page } = await mobile(320, 568); await page.goto(origin + '/');
+  const cta = page.locator('.hero a[data-ref="web-portada"]');
+  const label = cta.locator('span');
+  const lineHeight = await label.evaluate(e => parseFloat(getComputedStyle(e).lineHeight));
+  const one = await label.boundingBox();
+  assert.ok(one.height <= lineHeight * 1.2, `label wraps at default zoom: ${one.height}px vs line ${lineHeight}px`);
+  await page.evaluate(() => { document.body.style.zoom = '2'; });
+  const a = await cta.boundingBox(), l = await label.boundingBox();
+  assert.ok(l.height > lineHeight * 2 * 1.2 || l.height >= one.height, `zoom 200% box ${JSON.stringify(l)}`);
+  const eps = 0.5;
+  assert.ok(l.x >= a.x - eps && l.x + l.width <= a.x + a.width + eps && l.y >= a.y - eps && l.y + l.height <= a.y + a.height + eps,
+    `label ${JSON.stringify(l)} outside button ${JSON.stringify(a)}`);
+  const fixed = await cta.evaluate(e => { const s = e.style.height || ''; return s; });
+  assert.equal(fixed, '');
+  const minH = await cta.evaluate(e => getComputedStyle(e).minHeight);
+  assert.notEqual(minH, 'none');
+  assert.ok(a.height >= l.height, `button ${a.height}px shorter than label ${l.height}px`);
+  const o = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  assert.ok(o <= 0, `overflow ${o} at 200% zoom`);
+  await ctx.close();
+});
