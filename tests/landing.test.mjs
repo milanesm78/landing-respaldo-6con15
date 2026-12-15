@@ -58,3 +58,29 @@ test('CONV-05: JS disabled, hero CTA opens wa.me/5355054254 with the web-portada
   assert.equal(await page.locator('script').count(), 0);
   await ctx.close();
 });
+
+test('PERF-01/02: first mobile load <= 300 KB, one origin, zero <script>', async () => {
+  const { ctx, page } = await mobile();
+  const cdp = await ctx.newCDPSession(page); await cdp.send('Network.enable');
+  const reqs = new Map();
+  cdp.on('Network.requestWillBeSent', e => reqs.set(e.requestId, { url: e.request.url, bytes: 0 }));
+  cdp.on('Network.loadingFinished', e => { const r = reqs.get(e.requestId); if (r) r.bytes = e.encodedDataLength; });
+  await page.goto(origin + '/', { waitUntil: 'networkidle' });
+  const total = [...reqs.values()].reduce((s, r) => s + r.bytes, 0);
+  assert.ok(total <= 300 * 1024, `transferred ${total} B`);
+  assert.deepEqual([...new Set([...reqs.values()].map(r => new URL(r.url).origin))], [new URL(origin).origin]);
+  assert.equal(await page.locator('script').count(), 0);
+  await ctx.close();
+});
+
+test('DEPL-01: served headers carry noindex and the CSP; no console or CSP errors', async () => {
+  const { ctx, page } = await mobile(); const msgs = [];
+  page.on('console', m => msgs.push(m.text())); page.on('pageerror', e => msgs.push(String(e)));
+  const r = await page.goto(origin + '/', { waitUntil: 'networkidle' });
+  const h = r.headers();
+  assert.match(h['x-robots-tag'] ?? '', /noindex/);
+  assert.match(h['content-security-policy'] ?? '', /^default-src 'none'/);
+  assert.match(h['content-security-policy'] ?? '', /frame-ancestors 'none'/);
+  assert.equal(h['x-content-type-options'], 'nosniff');
+  assert.deepEqual(msgs, []); await ctx.close();
+});
