@@ -14,7 +14,7 @@ A section where the visitor ticks the appliances they have and gets an approxima
 ## Appliance list from the owner (owner data; show as "estimado")
 | Equipo | W | h/día | Wh/día por unidad |
 |---|---|---|---|
-| Luces LED (por bombillo, promedio) | 12 | 16 | 192 |
+| Luces LED (por bombillo, promedio) | 12 | 10 | 120 |
 | Ventilador | 65 | 12 | 780 |
 | TV | 50 | 6 | 300 |
 | Computadora | 100 | 4 | 400 |
@@ -44,6 +44,6 @@ Not in the list (no owner figure or published source yet): router WiFi, bomba de
 - Power check: if Σ (W × cantidad) of the ticked items is above 6000 W, warn that not everything can be on at the same time.
 
 Worked examples with the owner's numbers (13.5 kWh usable, no inverter losses):
-- 6 LED + 2 ventiladores + TV + nevera: E = 1.152 + 1.56 + 0.3 + 2.4 = 5.41 kWh/día → about 60 h (2.5 días).
-- Same + 1 split inverter (5.6 kWh/día): E = 11.01 → about 29 h.
-- One of each item in the owner's first list + nevera: E = 0.192 + 0.78 + 0.3 + 0.4 + 7.2 + 5.6 + 2 + 0.6 + 1.5 + 2.4 = 20.97 kWh/día → about 15 h. Combined power 5827 W, right at the 6 kW limit.
+- 6 LED + 2 ventiladores + TV + nevera: E = 0.72 + 1.56 + 0.3 + 2.4 = 4.98 kWh/día → about 65 h (2.7 días).
+- Same + 1 split inverter (5.6 kWh/día): E = 10.58 → about 31 h.
+- One of each item in the owner's first list + nevera: E = 0.12 + 0.78 + 0.3 + 0.4 + 7.2 + 5.6 + 2 + 0.6 + 1.5 + 2.4 = 20.9 kWh/día → about 15.5 h. Combined power 5827 W, right at the 6 kW limit.
