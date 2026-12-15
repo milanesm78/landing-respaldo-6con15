@@ -112,7 +112,8 @@ test('D-25: hero h1 is at most 50 characters', async () => {
 });
 
 test('UI long-text: CTA label stays inside the button at 320 px with body zoom 200%', async () => {
-  const { ctx, page } = await mobile(320, 568); await page.goto(origin + '/');
+  const { ctx, page } = await mobile(320, 568); await page.goto(origin + '/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);   // measure with the real Inter face, not the fallback
   const cta = page.locator('.hero a[data-ref="web-portada"]');
   const label = cta.locator('span');
   const lineHeight = await label.evaluate(e => parseFloat(getComputedStyle(e).lineHeight));
@@ -131,5 +132,23 @@ test('UI long-text: CTA label stays inside the button at 320 px with body zoom 2
   assert.ok(a.height >= l.height, `button ${a.height}px shorter than label ${l.height}px`);
   const o = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(o <= 0, `overflow ${o} at 200% zoom`);
+  await ctx.close();
+});
+
+test('PERF-02: four self-hosted font faces load under the CSP, three are preloaded', async () => {
+  const { ctx, page } = await mobile(360, 640); const msgs = [], fontUrls = [];
+  page.on('console', m => msgs.push(m.text())); page.on('pageerror', e => msgs.push(String(e)));
+  page.on('request', r => { if (r.resourceType() === 'font') fontUrls.push(r.url()); });
+  await page.goto(origin + '/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').length), 4);
+  assert.equal(await page.locator('head link[rel="preload"][as="font"]').count(), 3);
+  assert.ok(fontUrls.length >= 3, `font requests: ${fontUrls.length}`);
+  for (const u of fontUrls) {
+    const x = new URL(u);
+    assert.equal(x.origin, new URL(origin).origin, u);
+    assert.ok(x.pathname.startsWith('/_astro/'), u);
+  }
+  assert.deepEqual(msgs.filter(m => /content security policy|csp/i.test(m)), []);
   await ctx.close();
 });
