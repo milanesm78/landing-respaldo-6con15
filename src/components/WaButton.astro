@@ -1,0 +1,18 @@
+---
+import { buildWaHref, WA_MESSAGES } from '../lib/whatsapp';
+import { WA_PATH } from '../lib/wa-path';
+interface Props {
+  ref: string;
+  text?: string;
+  label?: string;
+  class?: string;
+}
+const { ref, text, label = 'Escríbenos por WhatsApp', class: cls = '' } = Astro.props;
+const body = text ?? (WA_MESSAGES as Record<string, string>)[ref];
+if (!body) throw new Error(`WaButton: no message text for ref "${ref}"`);
+const href = buildWaHref({ text: body, ref });
+---
+<a class:list={['wa', cls]} href={href} data-wa data-ref={ref}>
+  <svg class="wa-i" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d={WA_PATH} fill="currentColor"/></svg>
+  <span>{label}</span>
+</a>
