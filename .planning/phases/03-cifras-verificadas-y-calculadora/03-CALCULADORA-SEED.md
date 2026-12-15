@@ -44,4 +44,4 @@ Not added because no published source was found in this session: router WiFi, bo
 Worked examples with the owner's numbers (13.5 kWh usable, no inverter losses):
 - 6 LED + 2 ventiladores + TV + nevera (1.4 kWh/día): E = 1.152 + 1.56 + 0.3 + 1.4 = 4.41 kWh/día → about 73 h (3 días).
 - Same + 1 split inverter (5.6 kWh/día): E = 10.01 → about 32 h.
-- Everything in the owner's list once + nevera: E = 21.7 → about 15 h, and the combined power (about 6 kW) is at the inverter limit.
+- One of each item in the owner's list + nevera: E = 0.192 + 0.78 + 0.3 + 0.4 + 7.2 + 5.6 + 2 + 0.6 + 1.5 + 1.4 = 19.97 kWh/día → about 16 h. Their combined power is 5727 W plus the fridge, right at the 6 kW limit.
