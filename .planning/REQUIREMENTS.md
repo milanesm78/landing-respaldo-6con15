@@ -9,9 +9,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Conversión por WhatsApp
 
-- [ ] **CONV-01**: Visitante en móvil ve un botón de WhatsApp sin hacer scroll, que abre un chat con +53 5505 4254 (`wa.me/5355054254`)
-- [ ] **CONV-02**: Cada botón de WhatsApp abre un mensaje ya escrito que indica la sección o necesidad y lleva una referencia `Ref: web-…` para que el dueño sepa de dónde vino el cliente
-- [ ] **CONV-03**: Visitante en móvil ve un botón de WhatsApp fijo después de pasar la portada
+- [ ] **CONV-01**: Visitante en móvil (360 px de ancho o más) ve un botón de WhatsApp sin hacer scroll, que abre un chat con +53 5505 4254 (`wa.me/5355054254`)
+- [ ] **CONV-02**: Cada botón de WhatsApp abre un mensaje ya escrito que lleva una referencia `Ref: web-…` que indica la sección, para que el dueño sepa de dónde vino el cliente
+- [ ] **CONV-03**: Visitante en móvil ve un botón de WhatsApp fijo después de pasar la portada, que nunca tapa el número ni el aviso de número oficial
 - [ ] **CONV-04**: Visitante ve el número como texto (+53 5505 4254) junto al aviso "este es nuestro único número oficial de WhatsApp"
 - [ ] **CONV-05**: Todos los botones de WhatsApp funcionan aunque JavaScript falle o esté desactivado
 
@@ -63,7 +63,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Publicación
 
-- [ ] **DEPL-01**: La página está publicada en el dominio de pruebas de Vercel
+- [ ] **DEPL-01**: La página está publicada en el dominio gratuito de Vercel (`*.vercel.app`, producción, noindex)
 - [ ] **DEPL-02**: Se comprueba que la página carga desde una conexión cubana (datos móviles de ETECSA)
 
 ## v2 Requirements

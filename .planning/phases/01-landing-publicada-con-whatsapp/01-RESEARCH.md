@@ -433,7 +433,14 @@ const png = await page.screenshot({ clip: box });
 | A10 | Package legitimacy of the 8 SUS packages (names came from project research; installed and exercised here, but no authoritative-source cross-check) | Package Legitimacy Audit | Supply-chain risk; mitigated by exact pins, lockfile, one human-verify checkpoint |
 | A11 | Vercel's HSTS and TLS are automatic on `*.vercel.app` | Security Domain | Low |
 
-## Open Questions
+## Open Questions (RESOLVED)
+
+Resolutions (planning, 2026-12-15):
+1. RESOLVED: 01-03-PLAN.md Task 1 (`checkpoint:decision`: Git import or CLI, account and plan), then Task 2 (`checkpoint:human-action` deploy). Task 3 verifies the live URL with `BASE_URL`.
+2. RESOLVED: end-of-phase `<human-check>` in 01-05-PLAN.md Task 2 (owner approves the single-line lockup).
+3. RESOLVED: the same 01-05-PLAN.md Task 2 `<human-check>` covers the header/hero seam.
+4. RESOLVED (deferred gate): a non-blocking recommendation in 01-03-PLAN.md Task 3 and 01-07-PLAN.md Task 2; the formal gate stays DEPL-02 in Phase 6. Flagged as an assumption in the 01-07 UI-considerations table.
+5. RESOLVED: no action. `WA_NUMBER`/`WA_DISPLAY` live only in `src/lib/whatsapp.ts` (01-01), and the build gate in 01-02 fails on any other WhatsApp number.
 
 1. **Who deploys, and from which account?**
    - What we know: vercel.com is blocked in the sandbox; no Git remote; the CLI is not installed; STATE.md notes Hobby is non-commercial and the account holder's location/billing is unresolved (PITFALLS #2).

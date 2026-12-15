@@ -32,17 +32,41 @@ Decimal phases appear between their surrounding integers in numeric order.
 ## Phase Details
 
 ### Phase 1: Landing publicada con WhatsApp
-**Goal**: A visitor on a phone opens the Vercel preview URL, sees a Milanés Soluciones page about blackouts, and starts a WhatsApp chat with a prefilled message in one tap.
+**Goal**: A visitor on a phone opens the Vercel URL (production on the free `*.vercel.app` domain, noindex; owner decision 2026-12-15), sees a Milanés Soluciones page about blackouts, and starts a WhatsApp chat with a prefilled message in one tap.
 **Mode:** mvp
 **Depends on**: Nothing
 **Requirements**: CONV-01, CONV-02, CONV-03, CONV-04, CONV-05, DEPL-01, PERF-01, PERF-02, PERF-03
 **Success Criteria** (what must be TRUE):
-  1. A visitor on a phone opens the Vercel preview URL and, without scrolling, sees a Spanish hero in Milanés Soluciones branding that names the blackout problem, plus a WhatsApp button.
-  2. Tapping any WhatsApp button opens a chat with +53 5505 4254 whose prefilled text names the section and carries a `Ref: web-…` tag, and this still works with JavaScript disabled.
-  3. After scrolling past the hero on a phone, a fixed WhatsApp button stays on screen, and the number +53 5505 4254 appears as text next to "este es nuestro único número oficial de WhatsApp".
+  1. A visitor on a phone (360 px wide or more; 320 px excluded by owner decision 2026-12-15) opens the `*.vercel.app` URL and, without scrolling, sees a Spanish hero in Milanés Soluciones branding that names the blackout problem, plus a WhatsApp button.
+  2. Tapping any WhatsApp button opens a chat with +53 5505 4254 whose prefilled text carries a `Ref: web-…` tag that names the section (owner decision 2026-12-15; message bodies as locked in D-08), and this still works with JavaScript disabled.
+  3. After scrolling past the hero on a phone, a fixed WhatsApp button appears and stays on screen except while the contact panel (number, notice, helper) crosses the bottom of the screen, so it never covers them (owner decision 2026-12-15); the number +53 5505 4254 appears as text next to "este es nuestro único número oficial de WhatsApp".
   4. The first mobile load transfers at most 300 KB and makes zero requests to third-party domains; an automated check fails the build if either limit breaks.
   5. Every text and button label passes WCAG AA contrast on the brand palette in an axe or Lighthouse audit, including the label on the WhatsApp-green button.
-**Plans**: TBD
+**Plans**: 8 plans
+
+Plans:
+**Wave 1**
+- [ ] 01-01-PLAN.md — Package check, Astro scaffold and tracer: hero WhatsApp CTA (web-portada) served and working with JavaScript off
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 01-02-PLAN.md — Build gate (weight, origins, scripts, glyphs, noindex) and Vercel headers/CSP, with unit and e2e tests
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 01-03-PLAN.md — Deploy decision and first Vercel deploy, verified against the live URL
+- [ ] 01-04-PLAN.md — Brand tokens, hero layout and self-hosted WOFF2 font subsets
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 01-05-PLAN.md — Contact block with the official number, fixed WhatsApp bar, wordmark header and footer
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [ ] 01-06-PLAN.md — Hero illustration with the CSS "vino la luz" effect and WCAG AA contrast gates
+
+**Wave 6** *(blocked on Wave 5 completion)*
+- [ ] 01-08-PLAN.md — CTA interaction-state gates (D-24 inert buttons, focus rings, state screenshots) and the D-18 review pass (wave 6)
+
+**Wave 7** *(blocked on Wave 6 completion)*
+- [ ] 01-07-PLAN.md — Final redeploy and full verification on the live URL, including a real-phone tap test (runs last, wave 7)
+
 **UI hint**: yes
 **Notes**: Reuses the brand identity from the `milanes-propuestas` skill (palette, Fraunces/Inter/Unica One) but not its 447 KB `fonts.css`; fonts are self-hosted WOFF2 subsets. The hero ships without photos, since photos are test content and the labelling arrives in Phase 4. The page is served `noindex` from the first deploy. Recommended but not blocking: send this preview URL to the contact in Cuba for an early reachability check. The formal gate is DEPL-02 in Phase 6.
 

@@ -8,7 +8,7 @@
 
 A visitor on a phone opens the Vercel preview URL and sees a Milanés Soluciones page about blackouts. They start a WhatsApp chat with +53 5505 4254 in one tap, and the chat opens with a prefilled message that carries a `Ref: web-…` tag. The page has three parts: a hero, a contact block and a minimal footer, plus a fixed WhatsApp bar on mobile. The phase also sets up automated checks for the budgets: at most 300 KB on first load, zero third-party requests, and WCAG AA contrast. It covers CONV-01..05, DEPL-01 and PERF-01..03.
 
-Not in this phase: need selector, the "todo en uno" explanation, figures, calculator, abroad path, photos, testimonials, FAQ, the list of 5 municipios, company legal footer, OG/SEO metadata. All of these belong to Phases 2-6.
+Not in this phase: need selector, the full "todo en uno" explanation (the hero subtitle gives a one-line version; the full explainer, NEED-02, moves to the phase about the unit — owner decision 2026-12-15), figures, calculator, abroad path, photos, testimonials, FAQ, the list of 5 municipios, company legal footer, OG/SEO metadata. All of these belong to Phases 2-6.
 
 </domain>
 
@@ -36,7 +36,7 @@ Not in this phase: need selector, the "todo en uno" explanation, figures, calcul
 ### Botón y marca
 - **D-13:** (Confirmed and detailed by D-19.) The WhatsApp button uses a **darkened WhatsApp green with white text**. `#075E54` with white gives 7.67:1 and passes AA. `#128C7E` with white gives only 4.14:1 and **fails AA for normal text**, so it must not be used with white text. `#25D366` with white gives 1.98:1 and fails.
 - **D-14:** `#075E54` on the midnight hero is only 2.36:1 against the background. WCAG 1.4.11 asks for 3:1 for a component's boundary, so on midnight the button needs a visible boundary: a light outline or ring, for example in sage or cream. The other way is the bright variant `#25D366` with midnight text (9.14:1). The UI phase picks one; whichever it picks must pass the axe/Lighthouse contrast check (success criterion 5).
-- **D-15:** The fixed mobile CTA is a **full-width bottom bar** with text and icon. It appears after the visitor scrolls past the hero, is done with CSS only (sticky/fixed), and works without JS. If JS is used only to decide when it appears, the bar must still be reachable when JS is off. Respect the safe-area inset and do not cover the contact block's text.
+- **D-15:** The fixed mobile CTA is a **full-width bottom bar** with text and icon. It appears after the visitor scrolls past the hero, is done with CSS only (sticky/fixed), and works without JS. If JS is used only to decide when it appears, the bar must still be reachable when JS is off. Respect the safe-area inset and do not cover the contact block's text. **Owner decision 2026-12-15 (plan check):** the bar must never cover the number, the official-number notice or the helper at any scroll position (hidden/underneath while that panel crosses the bottom band, CSS only); the contact heading and intro may pass under it briefly. Deploy target: production on the free `*.vercel.app` domain (noindex) satisfies «Vercel preview URL». Hero CTA in first viewport is required at widths ≥ 360 px; 320 px excluded (no horizontal overflow still required).
 - **D-16:** The header shows the wordmark «MILANÉS Soluciones» in Unica One, as in the proposals. There is no energy sub-brand.
 - **D-17:** The company tagline «Tus resultados, nuestro compromiso.» is **not used** anywhere on the page.
 
