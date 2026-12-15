@@ -365,7 +365,7 @@ These turn the budgets into pass/fail checks for the planner (PERF-01..03, succe
 | Number | Exactly one `+53 5505 4254` in the contact block as text, next to the notice. The number constant has a single definition |
 | No horizontal scroll | At 320, 360, 375, 414, 768 and 1280 px widths there is no horizontal overflow |
 | Fold | Hero button fully visible in the first viewport at 360x640 and 390x844 |
-| Robots | `<meta name="robots" content="noindex">` present (D: noindex from the first deploy). OG and JSON-LD metadata are Phase 6 |
+| Robots | `<meta name="robots" content="noindex">` present (D: noindex from the first deploy). OG and JSON-LD metadata are Phase 5 |
 | Banned content | No prices, figures with units (kW, kWh, hours), tagline, brand logos, municipio list, photos, legal block, chat widget, tracking pixel |
 
 ---
@@ -387,7 +387,7 @@ Applicable state considerations resolved: 8 covered, 3 backstop, 1 unresolved
 | overlap | fixed bar versus contact text (nav / interactive-control) | 🧪 backstop | Held-out browser test at 360x640 and 360x800: the bar's bounding box must not intersect the number, notice or helper after centering them; also confirms the footer is never covered |
 | contrast | all text and CTA boundaries | 🧪 backstop | axe-core or Lighthouse run plus the contrast registry; fails the build on any violation |
 | JS-off | all CTAs and the bar | 🧪 backstop | Headless run with JavaScript disabled: three links present, correct hrefs, bar visible after scroll |
-| reachability | `wa.me` and the preview domain from Cuban networks (interactive-control) | ⚠ unresolved | Cannot be verified in this phase; owned by DEPL-02 in Phase 6. Recommended informal check on the Phase 1 preview URL by the contact in Cuba. The planner treats it as an assumption |
+| reachability | `wa.me` and the preview domain from Cuban networks (interactive-control) | ⚠ unresolved | Cannot be verified in this phase; owned by DEPL-02 in Phase 5. Recommended informal check on the Phase 1 preview URL by the contact in Cuba. The planner treats it as an assumption |
 
 Notes: the hero button at 320x568 may sit below the fold on very small, older phones. This is flagged, not a blocker; the required fold test is 360x640. No empty, populated, partial or zero-one-many states exist (no lists or data).
 

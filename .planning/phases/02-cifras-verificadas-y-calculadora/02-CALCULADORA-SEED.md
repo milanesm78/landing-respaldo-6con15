@@ -1,15 +1,15 @@
-# Phase 3 seed: calculadora de autonomía (owner input, 2026-12-15)
+# Phase 2 seed: calculadora de autonomía (owner input, 2026-12-15)
 
-Input for `/gsd-discuss-phase 3` and the Phase 3 planner (NEED-05). Not built in Phase 1.
+Input for `/gsd-discuss-phase 2` and the Phase 2 planner (NEED-05). Not built in Phase 1.
 
 ## Owner's request
 A section where the visitor ticks the appliances they have and gets an approximate number of hours the unit lasts.
 
-## Battery figures (owner data, still behind the Phase 3 datasheet gate)
+## Battery figures (owner data, still behind the Phase 2 datasheet gate)
 - Owner: the unit is 15 kWh and delivers only **13.5 kWh** usable, to extend its service life (90 % of 15).
 - Resolved with the owner (2026-12-15): research digests give 14.338 kWh for the base MUST HBP33-6048 TLV, but the unit sold is the same model in a **15 kWh version**. Use 15 kWh nominal and 13.5 kWh usable. The page still needs the spec sheet for the 15 kWh version as the published source; ask the owner for it if there is no public page.
 - Inverter power 6 kW limits what can run **at the same time**; the battery limits **how long**.
-- Inverter losses are not in the formula. They stay "estimado" unless verified (ROADMAP Phase 3 notes).
+- Inverter losses are not in the formula. They stay "estimado" unless verified (ROADMAP Phase 2 notes).
 
 ## Appliance list from the owner (owner data; show as "estimado")
 | Equipo | W | h/día | Wh/día por unidad |

@@ -1,7 +1,7 @@
 # Requirements: Landing de respaldo eléctrico — Milanés Soluciones
 
 **Defined:** 2026-12-14
-**Core Value:** Que un visitante entienda en segundos qué equipo le resuelve los apagones según su necesidad y escriba por WhatsApp a Milanés Soluciones.
+**Core Value:** Que un visitante entienda en segundos que este equipo todo en uno le resuelve los apagones y escriba por WhatsApp a Milanés Soluciones.
 
 ## v1 Requirements
 
@@ -15,14 +15,13 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **CONV-04**: Visitante ve el número como texto (+53 5505 4254) junto al aviso "este es nuestro único número oficial de WhatsApp"
 - [ ] **CONV-05**: Todos los botones de WhatsApp funcionan aunque JavaScript falle o esté desactivado
 
-### Equipos por necesidad
+### El equipo
 
-- [ ] **NEED-01**: Visitante puede elegir entre tres necesidades —casa pequeña, casa con split o más carga, negocio— y cada una abre WhatsApp con su propio mensaje
 - [ ] **NEED-02**: Visitante entiende qué es un equipo todo en uno: inversor y batería en un solo equipo, sin paneles, que se recarga de la corriente cuando hay luz
-- [ ] **NEED-03**: Visitante ve que el equipo tipo tiene 6 kW de potencia y unos 15 kWh de batería, con fuente verificada para cada cifra publicada
+- [ ] **NEED-03**: Visitante ve que el equipo tiene 6 kW de potencia y unos 15 kWh de batería, con fuente verificada para cada cifra publicada
 - [ ] **NEED-04**: Visitante ve qué equipos de la casa respalda y cuáles no, con la fórmula de autonomía (kWh aprovechables ÷ consumo) y ejemplos, sin prometer horas como titular
 - [ ] **NEED-05**: Visitante puede marcar los equipos de su casa en una calculadora, ver una autonomía estimada y enviar esa selección por WhatsApp
-- [ ] **NEED-06**: Visitante ve en texto las marcas con las que trabajan: MUST, InfiniSolar, SRNE, Solis, Felicity Solar y Victron Energy
+- [ ] **NEED-06**: Visitante ve en texto que el mismo equipo viene como MUST (blanco), InfiniSolar o Gexpower (gris oscuro), con la misma potencia, batería y precio (dato del dueño, 2026-12-15)
 
 ### Cobertura
 
@@ -93,7 +92,9 @@ Deferred to future release. Tracked but not in current roadmap.
 | Formulario de contacto, chat integrado, píxeles de seguimiento | Lentos, scripts de terceros, distraen del WhatsApp |
 | Versión en inglés | Solo español |
 | Sistemas con paneles solares | El público es quien no puede instalar paneles |
-| Fichas técnicas por marca o modelo | Se presenta por necesidad; los detalles van por WhatsApp |
+| Fichas técnicas por marca o modelo | La página habla de un solo equipo; los detalles van por WhatsApp |
+| Elegir entre necesidades (casa pequeña, casa con split, negocio) — antes NEED-01 | El dueño quitó la fase el 2026-12-15: la página es de un equipo concreto |
+| Otras marcas (SRNE, Solis, Felicity Solar, Victron Energy) | La página habla solo del equipo todo en uno de MUST / InfiniSolar / Gexpower (dueño, 2026-12-15) |
 | Instalación fuera de los 5 municipios | Cobertura actual |
 | Contadores de urgencia o escasez falsos | Dañan la confianza |
 | Logos de marcas | Sin confirmar que sean distribuidores autorizados; se listan en texto |
@@ -109,39 +110,38 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONV-03 | Phase 1 | Pending |
 | CONV-04 | Phase 1 | Pending |
 | CONV-05 | Phase 1 | Pending |
-| NEED-01 | Phase 2 | Pending |
 | NEED-02 | Phase 2 | Pending |
-| NEED-03 | Phase 3 | Pending |
-| NEED-04 | Phase 3 | Pending |
-| NEED-05 | Phase 3 | Pending |
+| NEED-03 | Phase 2 | Pending |
+| NEED-04 | Phase 2 | Pending |
+| NEED-05 | Phase 2 | Pending |
 | NEED-06 | Phase 2 | Pending |
-| COVR-01 | Phase 5 | Pending |
-| EXT-01 | Phase 4 | Pending |
-| EXT-02 | Phase 4 | Pending |
-| EXT-03 | Phase 4 | Pending |
-| TRUST-01 | Phase 5 | Pending |
-| TRUST-02 | Phase 4 | Pending |
-| TRUST-03 | Phase 5 | Pending |
-| TRUST-04 | Phase 5 | Pending |
-| TRUST-05 | Phase 5 | Pending |
-| TRUST-06 | Phase 4 | Pending |
-| TRUST-07 | Phase 5 | Pending |
-| TEST-01 | Phase 4 | Pending |
-| TEST-02 | Phase 4 | Pending |
-| TEST-03 | Phase 6 | Pending |
+| COVR-01 | Phase 4 | Pending |
+| EXT-01 | Phase 3 | Pending |
+| EXT-02 | Phase 3 | Pending |
+| EXT-03 | Phase 3 | Pending |
+| TRUST-01 | Phase 4 | Pending |
+| TRUST-02 | Phase 3 | Pending |
+| TRUST-03 | Phase 4 | Pending |
+| TRUST-04 | Phase 4 | Pending |
+| TRUST-05 | Phase 4 | Pending |
+| TRUST-06 | Phase 3 | Pending |
+| TRUST-07 | Phase 4 | Pending |
+| TEST-01 | Phase 3 | Pending |
+| TEST-02 | Phase 3 | Pending |
+| TEST-03 | Phase 5 | Pending |
 | PERF-01 | Phase 1 | Pending |
 | PERF-02 | Phase 1 | Pending |
 | PERF-03 | Phase 1 | Pending |
-| SHARE-01 | Phase 6 | Pending |
-| SHARE-02 | Phase 6 | Pending |
+| SHARE-01 | Phase 5 | Pending |
+| SHARE-02 | Phase 5 | Pending |
 | DEPL-01 | Phase 1 | Pending |
-| DEPL-02 | Phase 6 | Pending |
+| DEPL-02 | Phase 5 | Pending |
 
 **Coverage:**
-- v1 requirements: 32 total
-- Mapped to phases: 32
+- v1 requirements: 31 total (NEED-01 moved to Out of Scope on 2026-12-15)
+- Mapped to phases: 31
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-12-14*
-*Last updated: 2026-12-14 after roadmap creation (traceability mapped)*
+*Last updated: 2026-12-15 after removing the need-selector phase (owner decision)*

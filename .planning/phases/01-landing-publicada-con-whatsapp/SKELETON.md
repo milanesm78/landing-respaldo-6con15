@@ -46,7 +46,7 @@ A visitor on a phone opens the deployed `*.vercel.app` production URL, taps the 
 
 Each later phase adds one vertical slice on top of this skeleton without changing its decisions (one WhatsApp source, zero scripts, zero third parties, budgets enforced by `npm run build` and the `BASE_URL` suite):
 
-- Phase 3: verified equipment figures, what the unit backs up, autonomy calculator with its own `Ref`
-- Phase 4: path for buyers abroad, warranty/payment/delivery text labelled "Contenido de ejemplo"
-- Phase 5: gallery, testimonials, differentiators, FAQ, coverage, company footer
-- Phase 6: link previews, local-business metadata, launch check, field test on ETECSA mobile data
+- Phase 2: verified equipment figures, what the unit backs up, autonomy calculator with its own `Ref`
+- Phase 3: path for buyers abroad, warranty/payment/delivery text labelled "Contenido de ejemplo"
+- Phase 4: gallery, testimonials, differentiators, FAQ, coverage, company footer
+- Phase 5: link previews, local-business metadata, launch check, field test on ETECSA mobile data

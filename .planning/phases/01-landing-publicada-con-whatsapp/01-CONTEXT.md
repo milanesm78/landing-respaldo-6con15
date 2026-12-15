@@ -8,7 +8,7 @@
 
 A visitor on a phone opens the Vercel preview URL and sees a Milanés Soluciones page about blackouts. They start a WhatsApp chat with +53 5505 4254 in one tap, and the chat opens with a prefilled message that carries a `Ref: web-…` tag. The page has three parts: a hero, a contact block and a minimal footer, plus a fixed WhatsApp bar on mobile. The phase also sets up automated checks for the budgets: at most 300 KB on first load, zero third-party requests, and WCAG AA contrast. It covers CONV-01..05, DEPL-01 and PERF-01..03.
 
-Not in this phase: need selector, the full "todo en uno" explanation (the hero subtitle gives a one-line version; the full explainer, NEED-02, moves to the phase about the unit — owner decision 2026-12-15), figures, calculator, abroad path, photos, testimonials, FAQ, the list of 5 municipios, company legal footer, OG/SEO metadata. All of these belong to Phases 2-6.
+Not in this phase: need selector, the full "todo en uno" explanation (the hero subtitle gives a one-line version; the full explainer, NEED-02, moves to the phase about the unit — owner decision 2026-12-15), figures, calculator, abroad path, photos, testimonials, FAQ, the list of 5 municipios, company legal footer, OG/SEO metadata. All of these belong to Phases 2-5.
 
 </domain>
 
@@ -19,12 +19,12 @@ Not in this phase: need selector, the full "todo en uno" explanation (the hero s
 - **D-01:** The headline names the blackout problem directly, in Cuban Spanish with tuteo (direction: «¿Se fue la corriente? Tu casa sigue encendida.»). Final wording is drafted at UI/plan time; no absolute promises such as "sin apagones nunca".
 - **D-02:** The hero uses a midnight background (`#0A1628`) like the cover of the Milanés proposals, with no photo and no raster image. It follows the brand title pattern: Fraunces with one accent word or group in italics.
 - **D-03:** On the midnight background, the italic accent word must use **sage `#7CB69A`** (7.78:1 on midnight), not teal `#1A6B5A` (2.84:1, fails AA). Teal accents are allowed only on light backgrounds (warm/cream). Ratios computed in this session with the WCAG relative-luminance formula.
-- **D-04:** The subtitle has **no figures**. It is a plain explanation, for example «Inversor y batería en un solo equipo, sin paneles. Lo instalamos en La Habana.» Verified figures arrive in Phase 3.
-- **D-05:** Coverage in the hero is only "en La Habana". The exact list of 5 municipios belongs to Phase 5 (COVR-01).
+- **D-04:** The subtitle has **no figures**. It is a plain explanation, for example «Inversor y batería en un solo equipo, sin paneles. Lo instalamos en La Habana.» Verified figures arrive in Phase 2.
+- **D-05:** Coverage in the hero is only "en La Habana". The exact list of 5 municipios belongs to Phase 4 (COVR-01).
 
 ### Estructura de la página en Fase 1
-- **D-06:** The page has three parts: hero with a WhatsApp button, a contact block, and a minimal footer. The contact block shows the number as text «+53 5505 4254» next to «este es nuestro único número oficial de WhatsApp» and has its own WhatsApp button. Nothing from Phases 2-6 is pulled forward.
-- **D-07:** The minimal footer shows the "MILANÉS Soluciones" name only. It has no tagline, and the legal identity block (razón social, dirección, director) waits for Phase 5 and owner approval.
+- **D-06:** The page has three parts: hero with a WhatsApp button, a contact block, and a minimal footer. The contact block shows the number as text «+53 5505 4254» next to «este es nuestro único número oficial de WhatsApp» and has its own WhatsApp button. Nothing from Phases 2-5 is pulled forward.
+- **D-07:** The minimal footer shows the "MILANÉS Soluciones" name only. It has no tagline, and the legal identity block (razón social, dirección, director) waits for Phase 4 and owner approval.
 
 ### Mensajes de WhatsApp
 - **D-08:** Prefilled messages are short and use tuteo, under about 140 characters. Main message: «Hola, vi la página y quiero información sobre un equipo de respaldo para los apagones.»
@@ -130,9 +130,9 @@ Reference canvas: https://claude.ai/artifact/C7QrVWEiN2YGmf7zNLRwpP (artboards: 
 <deferred>
 ## Deferred Ideas
 
-- Listing the 5 municipios: Phase 5 (COVR-01).
-- Company legal identity in the footer: Phase 5 (TRUST-01, owner approval).
-- Hero photo: Phase 5, once "Contenido de ejemplo" labelling exists (Phase 4).
+- Listing the 5 municipios: Phase 4 (COVR-01).
+- Company legal identity in the footer: Phase 4 (TRUST-01, owner approval).
+- Hero photo: Phase 4, once "Contenido de ejemplo" labelling exists (Phase 3).
 
 </deferred>
 

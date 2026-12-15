@@ -2,7 +2,7 @@
 
 **Researched:** 2026-12-15
 **Domain:** Static Astro landing page (Spanish, mobile-first), build-time `wa.me` links, self-hosted subset fonts, CSS-only scroll effects, automated budget/contrast gates, Vercel static deploy
-**Confidence:** HIGH for the build, CSS, gate and test mechanics (a working prototype was built and 12/12 browser tests plus the unit test passed); MEDIUM for Vercel behaviour (vercel.com and openapi.vercel.sh are blocked in this session); LOW/unknown for Cuban reachability (out of scope here, DEPL-02 in Phase 6).
+**Confidence:** HIGH for the build, CSS, gate and test mechanics (a working prototype was built and 12/12 browser tests plus the unit test passed); MEDIUM for Vercel behaviour (vercel.com and openapi.vercel.sh are blocked in this session); LOW/unknown for Cuban reachability (out of scope here, DEPL-02 in Phase 5).
 
 <user_constraints>
 ## User Constraints (from CONTEXT.md)
@@ -13,12 +13,12 @@
 - **D-01:** The headline names the blackout problem directly, in Cuban Spanish with tuteo (direction: «¿Se fue la corriente? Tu casa sigue encendida.»). Final wording is drafted at UI/plan time; no absolute promises such as "sin apagones nunca".
 - **D-02:** The hero uses a midnight background (`#0A1628`) like the cover of the Milanés proposals, with no photo and no raster image. It follows the brand title pattern: Fraunces with one accent word or group in italics.
 - **D-03:** On the midnight background, the italic accent word must use **sage `#7CB69A`** (7.78:1 on midnight), not teal `#1A6B5A` (2.84:1, fails AA). Teal accents are allowed only on light backgrounds (warm/cream). Ratios computed in this session with the WCAG relative-luminance formula.
-- **D-04:** The subtitle has **no figures**. It is a plain explanation, for example «Inversor y batería en un solo equipo, sin paneles. Lo instalamos en La Habana.» Verified figures arrive in Phase 3.
-- **D-05:** Coverage in the hero is only "en La Habana". The exact list of 5 municipios belongs to Phase 5 (COVR-01).
+- **D-04:** The subtitle has **no figures**. It is a plain explanation, for example «Inversor y batería en un solo equipo, sin paneles. Lo instalamos en La Habana.» Verified figures arrive in Phase 2.
+- **D-05:** Coverage in the hero is only "en La Habana". The exact list of 5 municipios belongs to Phase 4 (COVR-01).
 
 ### Estructura de la página en Fase 1
-- **D-06:** The page has three parts: hero with a WhatsApp button, a contact block, and a minimal footer. The contact block shows the number as text «+53 5505 4254» next to «este es nuestro único número oficial de WhatsApp» and has its own WhatsApp button. Nothing from Phases 2-6 is pulled forward.
-- **D-07:** The minimal footer shows the "MILANÉS Soluciones" name only. It has no tagline, and the legal identity block (razón social, dirección, director) waits for Phase 5 and owner approval.
+- **D-06:** The page has three parts: hero with a WhatsApp button, a contact block, and a minimal footer. The contact block shows the number as text «+53 5505 4254» next to «este es nuestro único número oficial de WhatsApp» and has its own WhatsApp button. Nothing from Phases 2-5 is pulled forward.
+- **D-07:** The minimal footer shows the "MILANÉS Soluciones" name only. It has no tagline, and the legal identity block (razón social, dirección, director) waits for Phase 4 and owner approval.
 
 ### Mensajes de WhatsApp
 - **D-08:** Prefilled messages are short and use tuteo, under about 140 characters. Main message: «Hola, vi la página y quiero información sobre un equipo de respaldo para los apagones.»
@@ -70,11 +70,11 @@
 - How to meet D-14: a ring on the dark-green button or the bright green with midnight text.
 
 ### Deferred Ideas (OUT OF SCOPE)
-- Listing the 5 municipios: Phase 5 (COVR-01).
-- Company legal identity in the footer: Phase 5 (TRUST-01, owner approval).
-- Hero photo: Phase 5, once "Contenido de ejemplo" labelling exists (Phase 4).
+- Listing the 5 municipios: Phase 4 (COVR-01).
+- Company legal identity in the footer: Phase 4 (TRUST-01, owner approval).
+- Hero photo: Phase 4, once "Contenido de ejemplo" labelling exists (Phase 3).
 
-(Not in this phase per CONTEXT `<domain>`: need selector, the "todo en uno" explanation, figures, calculator, abroad path, photos, testimonials, FAQ, the list of 5 municipios, company legal footer, OG/SEO metadata. Phases 2-6.)
+(Not in this phase per CONTEXT `<domain>`: need selector, the "todo en uno" explanation, figures, calculator, abroad path, photos, testimonials, FAQ, the list of 5 municipios, company legal footer, OG/SEO metadata. Phases 2-5.)
 </user_constraints>
 
 <phase_requirements>
@@ -237,7 +237,7 @@ A working reference of all of this (minus the 4 binary fonts) is in `research-pr
 
 ### Pattern 1: One WhatsApp source, resolved at build time
 **What:** `lib/whatsapp.ts` owns the number and `buildWaHref`; `WaButton.astro` and the bar call it; nothing else writes `wa.me`.
-**When to use:** every CTA, now and in Phases 2-6.
+**When to use:** every CTA, now and in Phases 2-5.
 **Example:** see Code Examples 1. Prototype test asserts digits-only number, round-trip decode, and that the URL contains no raw space or newline.
 
 ### Pattern 2: Fonts through the Astro Fonts API with a per-family preload filter
@@ -429,7 +429,7 @@ const png = await page.screenshot({ clip: box });
 | A6 | `api.vercel.com` is unreachable from the sandbox (not probed) | Pitfall 4 | If reachable and a token is provided, the executor could deploy; still needs credentials |
 | A7 | Cuban visitors' browsers may lack scroll-driven animations; static state is acceptable | Pattern 4 | None functionally (design falls back); browser support not verified |
 | A8 | Prefilled `wa.me` text above ~140 characters may be truncated by some tools (from CLAUDE.md, unverified for plain wa.me) | CONV-02 | None: all messages are <= 109 characters |
-| A9 | `wa.me` and `*.vercel.app` resolve from Cuban networks | Open Questions | Core value fails in Cuba; formal gate is DEPL-02 (Phase 6), informal check recommended |
+| A9 | `wa.me` and `*.vercel.app` resolve from Cuban networks | Open Questions | Core value fails in Cuba; formal gate is DEPL-02 (Phase 5), informal check recommended |
 | A10 | Package legitimacy of the 8 SUS packages (names came from project research; installed and exercised here, but no authoritative-source cross-check) | Package Legitimacy Audit | Supply-chain risk; mitigated by exact pins, lockfile, one human-verify checkpoint |
 | A11 | Vercel's HSTS and TLS are automatic on `*.vercel.app` | Security Domain | Low |
 
@@ -439,7 +439,7 @@ Resolutions (planning, 2026-12-15):
 1. RESOLVED: 01-03-PLAN.md Task 1 (`checkpoint:decision`: Git import or CLI, account and plan), then Task 2 (`checkpoint:human-action` deploy). Task 3 verifies the live URL with `BASE_URL`.
 2. RESOLVED: end-of-phase `<human-check>` in 01-05-PLAN.md Task 2 (owner approves the single-line lockup).
 3. RESOLVED: the same 01-05-PLAN.md Task 2 `<human-check>` covers the header/hero seam.
-4. RESOLVED (deferred gate): a non-blocking recommendation in 01-03-PLAN.md Task 3 and 01-07-PLAN.md Task 2; the formal gate stays DEPL-02 in Phase 6. Flagged as an assumption in the 01-07 UI-considerations table.
+4. RESOLVED (deferred gate): a non-blocking recommendation in 01-03-PLAN.md Task 3 and 01-07-PLAN.md Task 2; the formal gate stays DEPL-02 in Phase 5. Flagged as an assumption in the 01-07 UI-considerations table.
 5. RESOLVED: no action. `WA_NUMBER`/`WA_DISPLAY` live only in `src/lib/whatsapp.ts` (01-01), and the build gate in 01-02 fails on any other WhatsApp number.
 
 1. **Who deploys, and from which account?**
@@ -448,7 +448,7 @@ Resolutions (planning, 2026-12-15):
    - Recommendation: a `checkpoint:human-action` with these steps. (a) `npm install` locally, `npm run verify` green. (b) `npx vercel@69.2.0 login`, then `npx vercel link` and `npx vercel --prod` (public `*.vercel.app`), or push to a new GitHub repo and import it in the Vercel dashboard. (c) In project settings: Framework Preset Astro (the `@vercel/frameworks@3.35.2` preset is `buildCommand: "astro build"`, `outputDirectory: "dist"`), Node 24.x. (d) Paste the URL back. (e) Executor runs `BASE_URL=<url> npm run verify:url`. Never commit `.vercel/` or tokens.
 2. **Wordmark lockup approval.** No lockup exists in the proposals (see Pitfall 9). Owner confirms the single-line "MILANÉS Soluciones" at the visual checkpoint.
 3. **Header/hero seam** (Pitfall 8): accept or ask the owner.
-4. **Cuban reachability.** Out of scope for the gate (Phase 6), but the first deployed URL is the cheapest early test: ask the contact in Cuba to open it and tap the button; also check `wa.me` link resolution on their network.
+4. **Cuban reachability.** Out of scope for the gate (Phase 5), but the first deployed URL is the cheapest early test: ask the contact in Cuba to open it and tap the button; also check `wa.me` link resolution on their network.
 5. **Is +53 5505 4254 the WhatsApp line?** CONTEXT.md and PROJECT.md lock it; brand.md lists it as a Director's commercial number. No action, just keep a single constant so it can change in one place.
 
 ## Environment Availability
