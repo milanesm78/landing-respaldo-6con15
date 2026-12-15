@@ -34,7 +34,7 @@ Not in this phase: need selector, the "todo en uno" explanation, figures, calcul
 - **D-12:** Every CTA is a plain `<a href="https://wa.me/5355054254?text=…">` generated from a single number constant, so it works with JavaScript disabled (CONV-05, Cross-Cutting Rules).
 
 ### Botón y marca
-- **D-13:** The WhatsApp button uses a **darkened WhatsApp green with white text**. `#075E54` with white gives 7.67:1 and passes AA. `#128C7E` with white gives only 4.14:1 and **fails AA for normal text**, so it must not be used with white text. `#25D366` with white gives 1.98:1 and fails.
+- **D-13:** (Confirmed and detailed by D-19.) The WhatsApp button uses a **darkened WhatsApp green with white text**. `#075E54` with white gives 7.67:1 and passes AA. `#128C7E` with white gives only 4.14:1 and **fails AA for normal text**, so it must not be used with white text. `#25D366` with white gives 1.98:1 and fails.
 - **D-14:** `#075E54` on the midnight hero is only 2.36:1 against the background. WCAG 1.4.11 asks for 3:1 for a component's boundary, so on midnight the button needs a visible boundary: a light outline or ring, for example in sage or cream. The other way is the bright variant `#25D366` with midnight text (9.14:1). The UI phase picks one; whichever it picks must pass the axe/Lighthouse contrast check (success criterion 5).
 - **D-15:** The fixed mobile CTA is a **full-width bottom bar** with text and icon. It appears after the visitor scrolls past the hero, is done with CSS only (sticky/fixed), and works without JS. If JS is used only to decide when it appears, the bar must still be reachable when JS is off. Respect the safe-area inset and do not cover the contact block's text.
 - **D-16:** The header shows the wordmark «MILANÉS Soluciones» in Unica One, as in the proposals. There is no energy sub-brand.
@@ -48,6 +48,27 @@ Not in this phase: need selector, the "todo en uno" explanation, figures, calcul
   - **Visual references:** the Inspo MCP (real sites), optional, at most one recommend plus 1-2 searches.
   - **Review:** `a11y-enforcer:a11y-check` / `a11y-enforcer:contrast`, `ui-design-review:ui-review` → `ui-design-review:ui-polish`, `design-skills:design-critique`.
   - **Performance (optional, if installed):** Perf Profiler for Lighthouse results against the 300 KB budget.
+
+### Decisiones tras revisar las maquetas (2026-12-15, durante /gsd-ui-phase)
+Reference canvas: https://claude.ai/artifact/C7QrVWEiN2YGmf7zNLRwpP (artboards: Verde-oscuro, Titulares, Estados, Luz).
+- **D-19:** The WhatsApp button colour is **`#075E54` with white text**, confirmed by the user after comparing both options. This overrides the UI-SPEC's earlier choice of `#25D366`. On midnight surfaces (hero, fixed bar) the button carries a 2px sage `#7CB69A` boundary, which is 3.29:1 against `#075E54` and 7.78:1 against midnight. On warm/cream surfaces no ring is needed (6.77:1 against warm). White on `#075E54` is 7.67:1.
+- **D-20:** The hero headline is **variant F**: «Prepara tu casa *para el próximo apagón.*» (the italic accent is in sage on midnight). It makes no promise of whole-home backup. The subtitle changes (owner's request, 2026-12-15) to: «Inversor y batería en un solo equipo compacto, elegante y eficiente. Lo instalamos en La Habana.» It still has no figures (D-04); «eficiente» is a qualitative description and must not be backed by an invented number.
+- **D-21:** Fraunces headlines use weight **400**. The design system's weight 500 is not used, because the project only has static 400/700 fonts.
+- **D-22:** Follow the user's "Milanés Soluciones" design system:
+  - Every midnight surface carries the two canonical radial glows: `glow-sage-lienzo` (rgba(124,182,154,0.28), ellipse at 20% 100%) and `glow-copper-lienzo` (rgba(200,121,65,0.18), ellipse at 90% 0%).
+  - Buttons use `radius-control` **4px**, replacing 8px.
+  - Design system artifact: https://claude.ai/artifact/Ss3muJQqdug6LKYNWeyfzZ (tokens.json).
+- **D-23 (efecto «vino la luz»):** As the visitor scrolls down, more windows of the hero facade light up (copper), but **not all**: in the mockup 14 of 24 light up, the one initially lit included. A warm glow rises from the bottom of the hero. Rules:
+  - It is pure CSS: `view-timeline` on the hero plus `animation-timeline`, with staggered `animation-range` per window. There is no JavaScript.
+  - Browsers without scroll-driven animations show the static state (one lit window), and nothing breaks.
+  - Under `prefers-reduced-motion: reduce` there is no animation.
+  - Only opacity is animated.
+  - The glow is anchored at the bottom of the hero, away from the text. At its brightest it must still keep cream text ≥4.5:1, the sage accent ≥3:1 and the sage button ring ≥3:1. The contrast gate is measured at the fully lit state.
+- **D-24:** **No effect when the WhatsApp button is tapped or hovered**, beyond the normal hover/active/focus states of the button.
+- **D-25 (estados de la interfaz):** The user accepted every proposal in the canvas's "Estados" artboard (24 cases), including:
+  - the headline is limited to 50 characters;
+  - the "empty" state of the button is dismissed, because it is generated at build time;
+  - the button has no loading state.
 
 ### Claude's Discretion
 - Exact headline and subtitle wording, within D-01/D-04, with 2-3 variants proposed in the UI spec.
