@@ -1,0 +1,38 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": null,
+  "phases": [
+    {
+      "number": "1",
+      "name": "Landing publicada con WhatsApp",
+      "status": "in_progress"
+    },
+    {
+      "number": "2",
+      "name": "Cifras verificadas y calculadora",
+      "status": "pending"
+    },
+    {
+      "number": "3",
+      "name": "Compra desde el exterior",
+      "status": "pending"
+    },
+    {
+      "number": "4",
+      "name": "Confianza, cobertura y preguntas frecuentes",
+      "status": "pending"
+    },
+    {
+      "number": "5",
+      "name": "Lanzamiento y prueba desde Cuba",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 1 of 5 · 0% · executing"
+  },
+  "updated_at": "2026-12-15T23:27:23.846Z"
+}
