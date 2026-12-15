@@ -23,7 +23,7 @@ These apply to every phase and are verified again in each one:
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Landing publicada con WhatsApp** - Branded mobile page live on the Vercel preview domain with a working, prefilled WhatsApp CTA
-- [ ] **Phase 2: Equipos por necesidad** - Visitor picks casa pequeña, casa con split o negocio and writes with a need-specific message
+- [ ] **Phase 2: Equipos por necesidad** *(deferred by the owner on 2026-12-15)* - Visitor picks casa pequeña, casa con split o negocio and writes with a need-specific message
 - [ ] **Phase 3: Cifras verificadas y calculadora** - Sourced power and battery figures, what the unit backs up, and an autonomy calculator that sends the selection by WhatsApp
 - [ ] **Phase 4: Compra desde el exterior** - Dedicated path for families abroad, plus warranty, payment and delivery text labelled as example content
 - [ ] **Phase 5: Confianza, cobertura y preguntas frecuentes** - Gallery, testimonials, differentiators, FAQ, coverage and company footer
@@ -47,6 +47,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Notes**: Reuses the brand identity from the `milanes-propuestas` skill (palette, Fraunces/Inter/Unica One) but not its 447 KB `fonts.css`; fonts are self-hosted WOFF2 subsets. The hero ships without photos, since photos are test content and the labelling arrives in Phase 4. The page is served `noindex` from the first deploy. Recommended but not blocking: send this preview URL to the contact in Cuba for an early reachability check. The formal gate is DEPL-02 in Phase 6.
 
 ### Phase 2: Equipos por necesidad
+**Status**: Deferred by the owner on 2026-12-15 ("lo vamos a obviar por el momento"). Skipped in the execution order until the owner brings it back; its requirements (NEED-01, NEED-02, NEED-06) stay pending.
 **Goal**: A visitor understands what an all-in-one unit is, picks the need that matches them (casa pequeña, casa con split o más carga, negocio), and writes on WhatsApp with a message that already states that need.
 **Mode:** mvp
 **Depends on**: Phase 1
@@ -63,7 +64,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 ### Phase 3: Cifras verificadas y calculadora
 **Goal**: A visitor learns what the reference unit backs up in their home, estimates autonomy for their own appliances, and sends that selection on WhatsApp, with every published figure traceable to a manufacturer source.
 **Mode:** mvp
-**Depends on**: Phase 2
+**Depends on**: Phase 1 (was Phase 2; changed when Phase 2 was deferred)
 **Requirements**: NEED-03, NEED-04, NEED-05
 **Success Criteria** (what must be TRUE):
   1. A visitor sees the reference unit's power (6 kW) and battery capacity, each with its manufacturer source. The battery value is whatever the datasheet says, even if it differs from "unos 15 kWh", and no unverified figure appears.
@@ -72,7 +73,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. With JavaScript disabled, a visitor still sees the formula, the examples, and a working WhatsApp button where the calculator would be.
 **Plans**: TBD
 **UI hint**: yes
-**Notes**: Verification gate (human checkpoint if manufacturer sites stay blocked). Before any number is published, read the MUST HBP33-6048 TLV datasheet directly and record each value with its source URL and the date checked. If the sites stay blocked, the user supplies the PDF. Research digests suggest about 14.3 kWh (51.2 V × 280 Ah), not 15. Usable depth of discharge and inverter efficiency stay "estimado" unless verified. Transfer time and surge stay off the page unless verified. Appliance wattages are generic estimates and carry that label. Phases 4 and 5 do not depend on this phase, so they can go ahead while verification is pending.
+**Notes**: Verification gate (human checkpoint if manufacturer sites stay blocked). Before any number is published, read the MUST HBP33-6048 TLV datasheet directly and record each value with its source URL and the date checked. If the sites stay blocked, the user supplies the PDF. Research digests suggest about 14.3 kWh (51.2 V × 280 Ah) for the base HBP33-6048 TLV; the owner confirmed on 2026-12-15 that the unit sold is the same model in a 15 kWh version, of which 13.5 kWh is usable (owner data). Publish 15 / 13.5 kWh with the datasheet or spec sheet for that version as the source; ask the owner for it if no public page exists. Calculator inputs: `phases/03-cifras-verificadas-y-calculadora/03-CALCULADORA-SEED.md`. Usable depth of discharge and inverter efficiency stay "estimado" unless verified. Transfer time and surge stay off the page unless verified. Appliance wattages are generic estimates and carry that label. Phases 4 and 5 do not depend on this phase, so they can go ahead while verification is pending.
 
 ### Phase 4: Compra desde el exterior
 **Goal**: A person abroad who is buying for family in Cuba finds their own section, learns what data is needed, how to pay from abroad, how the installation is confirmed and how long it takes, and writes on WhatsApp as a buyer abroad. All visitors can read the warranty and payment text, which is clearly labelled as example content.
@@ -119,12 +120,12 @@ Decimal phases appear between their surrounding integers in numeric order.
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6. Phases 4 and 5 do not depend on Phase 3; if datasheet verification blocks Phase 3, they can be planned and executed first.
+Phases execute in numeric order: 1 → 3 → 4 → 5 → 6. Phase 2 is deferred (owner, 2026-12-15). Phases 4 and 5 do not depend on Phase 3; if datasheet verification blocks Phase 3, they can be planned and executed first.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Landing publicada con WhatsApp | 0/TBD | Not started | - |
-| 2. Equipos por necesidad | 0/TBD | Not started | - |
+| 2. Equipos por necesidad | 0/TBD | Deferred | - |
 | 3. Cifras verificadas y calculadora | 0/TBD | Not started | - |
 | 4. Compra desde el exterior | 0/TBD | Not started | - |
 | 5. Confianza, cobertura y preguntas frecuentes | 0/TBD | Not started | - |

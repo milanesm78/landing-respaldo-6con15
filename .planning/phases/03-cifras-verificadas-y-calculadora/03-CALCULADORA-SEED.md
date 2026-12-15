@@ -7,7 +7,7 @@ A section where the visitor ticks the appliances they have and gets an approxima
 
 ## Battery figures (owner data, still behind the Phase 3 datasheet gate)
 - Owner: the unit is 15 kWh and delivers only **13.5 kWh** usable, to extend its service life (90 % of 15).
-- Conflict to resolve at the gate: research digests give 14.338 kWh (51.2 V × 280 Ah) for the MUST HBP33-6048 TLV. If the datasheet confirms 14.34 kWh, 90 % would be about 12.9 kWh. Ask the owner which figure to publish once the datasheet is read.
+- Resolved with the owner (2026-12-15): research digests give 14.338 kWh for the base MUST HBP33-6048 TLV, but the unit sold is the same model in a **15 kWh version**. Use 15 kWh nominal and 13.5 kWh usable. The page still needs the spec sheet for the 15 kWh version as the published source; ask the owner for it if there is no public page.
 - Inverter power 6 kW limits what can run **at the same time**; the battery limits **how long**.
 - Inverter losses are not in the formula. They stay "estimado" unless verified (ROADMAP Phase 3 notes).
 
