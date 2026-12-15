@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Landing publicada con WhatsApp
 status: executing
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-12-15T23:24:02.480Z"
+stopped_at: Completed 01-04-PLAN.md
+last_updated: "2026-12-15T23:27:24.676Z"
 last_activity: 2026-12-15
 last_activity_desc: Phase 01 execution started
-state_head: ffaf9cd8a8531a09edde44c402976c2d7ffdf75c
+state_head: ccd0ed6edc513c21eec778719d0eb3b43ec20c80
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 8
-  completed_plans: 2
+  completed_plans: 3
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-12-14)
 ## Current Position
 
 Phase: 01 (Landing publicada con WhatsApp) — EXECUTING
-Plan: 2 of 8
+Plan: 3 of 8
 Status: Ready to execute
 Last activity: 2026-12-15 — Phase 01 execution started
 
@@ -57,6 +57,7 @@ Progress: [░░░░░░░░░░] 0%
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 01 P02 | 5 min | 2 tasks | 7 files |
+| Phase 01 P04 | 5 min | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -73,6 +74,8 @@ Recent decisions affecting current work:
 - [Owner 2026-12-15, Phase 1 plan check]: fixed bar never covers the contact number/notice/helper; deploy to production `*.vercel.app` (noindex); hero CTA above the fold only at ≥ 360 px.
 - [Roadmap]: Attribution is only the `Ref: web-…` tag in the prefilled message; no analytics script in v1.
 - [Phase 01]: check-dist imports WA_NUMBER from src/lib/whatsapp.ts so the allowed wa.me prefix is never duplicated; vercel.json buildCommand npm run build runs the gate on Vercel
+- [Phase 01]: 01-04: below 360 px hero and CTA side padding drop to 16 px so the CTA label stays on one line at 320 px (360 px and wider keep UI-SPEC values)
+- [Phase 01]: 01-04: Astro Fonts API emits font-display swap and metric-matched fallbacks by default; four WOFF2 subsets (each under 16 KB), three preloaded, first load 57.4 KB
 
 ### Pending Todos
 
@@ -97,6 +100,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-15T23:24:02.415Z
-Stopped at: Completed 01-02-PLAN.md
+Last session: 2026-12-15T23:27:24.628Z
+Stopped at: Completed 01-04-PLAN.md
 Resume file: None

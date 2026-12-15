@@ -43,7 +43,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. After scrolling past the hero on a phone, a fixed WhatsApp button appears and stays on screen except while the contact panel (number, notice, helper) crosses the bottom of the screen, so it never covers them (owner decision 2026-12-15); the number +53 5505 4254 appears as text next to "este es nuestro único número oficial de WhatsApp".
   4. The first mobile load transfers at most 300 KB and makes zero requests to third-party domains; an automated check fails the build if either limit breaks.
   5. Every text and button label passes WCAG AA contrast on the brand palette in an axe or Lighthouse audit, including the label on the WhatsApp-green button.
-**Plans**: 2/8 plans executed
+**Plans**: 3/8 plans executed
 
 Plans:
 **Wave 1**
@@ -54,7 +54,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 - [ ] 01-03-PLAN.md — Deploy decision and first Vercel deploy, verified against the live URL
-- [ ] 01-04-PLAN.md — Brand tokens, hero layout and self-hosted WOFF2 font subsets
+- [x] 01-04-PLAN.md — Brand tokens, hero layout and self-hosted WOFF2 font subsets
 
 **Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 01-05-PLAN.md — Contact block with the official number, fixed WhatsApp bar, wordmark header and footer
@@ -136,7 +136,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5. Phases 3 and 4 do no
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Landing publicada con WhatsApp | 2/8 | In Progress | - |
+| 1. Landing publicada con WhatsApp | 3/8 | In Progress | - |
 | 2. Cifras verificadas y calculadora | 0/TBD | Not started | - |
 | 3. Compra desde el exterior | 0/TBD | Not started | - |
 | 4. Confianza, cobertura y preguntas frecuentes | 0/TBD | Not started | - |
