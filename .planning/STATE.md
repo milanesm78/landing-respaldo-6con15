@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Landing publicada con WhatsApp
 status: executing
-stopped_at: Phase 1 UI-SPEC approved
-last_updated: "2026-12-15T23:18:47.683Z"
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-12-15T23:24:02.480Z"
 last_activity: 2026-12-15
 last_activity_desc: Phase 01 execution started
-state_head: 5972a7b70864db4d5de8e1c63e1d6dd6538d4d30
+state_head: ffaf9cd8a8531a09edde44c402976c2d7ffdf75c
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 8
-  completed_plans: 0
+  completed_plans: 2
   percent: 0
 ---
 
@@ -28,8 +28,8 @@ See: .planning/PROJECT.md (updated 2026-12-14)
 ## Current Position
 
 Phase: 01 (Landing publicada con WhatsApp) — EXECUTING
-Plan: 1 of 8
-Status: Executing Phase 01
+Plan: 2 of 8
+Status: Ready to execute
 Last activity: 2026-12-15 — Phase 01 execution started
 
 Progress: [░░░░░░░░░░] 0%
@@ -52,6 +52,11 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 01 P02 | 5 min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -67,6 +72,7 @@ Recent decisions affecting current work:
 - [Owner 2026-12-15]: Need-selector phase removed; the page is about one white-label unit sold as MUST (white), InfiniSolar or Gexpower (dark grey) with the same power, battery and price. NEED-01 out of scope; NEED-02 and NEED-06 moved to Phase 2. Roadmap renumbered to 5 phases.
 - [Owner 2026-12-15, Phase 1 plan check]: fixed bar never covers the contact number/notice/helper; deploy to production `*.vercel.app` (noindex); hero CTA above the fold only at ≥ 360 px.
 - [Roadmap]: Attribution is only the `Ref: web-…` tag in the prefilled message; no analytics script in v1.
+- [Phase 01]: check-dist imports WA_NUMBER from src/lib/whatsapp.ts so the allowed wa.me prefix is never duplicated; vercel.json buildCommand npm run build runs the gate on Vercel
 
 ### Pending Todos
 
@@ -91,6 +97,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-15T13:45:46.784Z
-Stopped at: Phase 1 UI-SPEC approved
-Resume file: .planning/phases/01-landing-publicada-con-whatsapp/01-UI-SPEC.md
+Last session: 2026-12-15T23:24:02.415Z
+Stopped at: Completed 01-02-PLAN.md
+Resume file: None
