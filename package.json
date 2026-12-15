@@ -6,7 +6,8 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "build": "astro build",
+    "build": "astro build && node scripts/check-dist.mjs dist",
+    "test:gate": "node --test tests/check-dist.test.mjs",
     "test:e2e": "node --test tests/landing.test.mjs",
     "verify:url": "node --test tests/landing.test.mjs"
   },
