@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import WaButton from '../components/WaButton.astro';
+import Wordmark from '../components/Wordmark.astro';
+import HeroArt from '../components/HeroArt.astro';
+import { WA_DISPLAY } from '../lib/whatsapp';
+---
+<Base title="Respaldo eléctrico en La Habana | Milanés Soluciones">
+  <header class="night hdr"><Wordmark /></header>
+  <main>
+    <section class="night hero">
+      <h1>Prepara tu casa <em>para el próximo apagón.</em></h1>
+      <p class="sub">Inversor y batería en un solo equipo compacto, elegante y eficiente, sin paneles. Lo instalamos en La Habana.</p>
+      <WaButton class="on-night" ref="web-portada" text="Hola, vi la página y quiero información sobre un equipo de respaldo para los apagones." />
+      <HeroArt />
+      <div class="hero-glow" aria-hidden="true"></div>
+    </section>
+    <div class="after-hero">
+      <section class="contact">
+        <h2>Escríbenos y <em>hablamos de tu caso.</em></h2>
+        <p class="body">Cuéntanos si es para tu casa o tu negocio. Seguimos la conversación por WhatsApp.</p>
+        <WaButton class="on-warm" ref="web-contacto" text="Hola, vi la página y quiero que me orienten sobre un equipo de respaldo para los apagones." />
+        <div class="numgrp">
+          <p class="num">{WA_DISPLAY}</p>
+          <p class="note">Este es nuestro único número oficial de WhatsApp.</p>
+          <p class="note">Si el botón no abre WhatsApp, copia el número y escríbenos desde la app.</p>
+        </div>
+      </section>
+      <a class="bar wa" data-wa href={`https://wa.me/5355054254?text=${encodeURIComponent('Hola, estuve viendo la página y quiero información sobre el respaldo para los apagones.\n\nRef: web-fijo')}`}>
+        <span>Escríbenos por WhatsApp</span>
+      </a>
+    </div>
+  </main>
+  <footer class="night ftr"><Wordmark /></footer>
+</Base>

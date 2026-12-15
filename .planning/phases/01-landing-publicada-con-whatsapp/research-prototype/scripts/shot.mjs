@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+import { serve } from './serve.mjs';
+import { resolve } from 'node:path';
+const { server, port } = await serve(resolve('dist'));
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true });
+const p = await ctx.newPage(); await p.goto(`http://127.0.0.1:${port}/`);
+await p.screenshot({ path: '../shot-top.png' });
+await p.evaluate(() => scrollTo(0, 430)); await p.waitForTimeout(150);
+await p.screenshot({ path: '../shot-mid.png' });
+await p.evaluate(() => scrollTo(0, 99999)); await p.waitForTimeout(150);
+await p.screenshot({ path: '../shot-end.png' });
+await b.close(); server.close();

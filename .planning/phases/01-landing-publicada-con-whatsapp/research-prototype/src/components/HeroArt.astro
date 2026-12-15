@@ -1,0 +1,15 @@
+---
+// 6 cols x 4 rows = 24 windows, 36x52, x=32+c*52, y=r*76
+const lit = [[3,2]];
+const luz = [ // [col,row,start%,end%]
+ [5,0,4,16],[0,1,28,40],[1,1,16,28],[2,1,40,52],[1,2,34,46],[2,2,19,31],[4,2,13,25],
+ [5,2,37,49],[1,3,7,19],[2,3,31,43],[3,3,25,37],[4,3,10,22],[5,3,22,34]];
+const wins = [];
+for (let r=0;r<4;r++) for (let c=0;c<6;c++) wins.push({c,r,x:32+c*52,y:r*76,on:c===3&&r===2});
+---
+<svg class="art" viewBox="0 0 360 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="g"><stop offset="0" stop-color="#C87941" stop-opacity=".28"/><stop offset="1" stop-color="#C87941" stop-opacity="0"/></radialGradient></defs>
+  {wins.map(w => <rect x={w.x} y={w.y} width="36" height="52" fill={w.on ? 'var(--copper)' : 'var(--window-off)'}/>)}
+  <circle cx="206" cy="178" r="60" fill="url(#g)"/>
+  {luz.map(([c,r,a,b]) => <rect class="luz" x={32+c*52} y={r*76} width="36" height="52" style={`animation-range:exit ${a}% exit ${b}%`}/>)}
+</svg>
